@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "model_type": "linear",
+  "model_label": "linear_l2r2sls",
+  "dataset": "purifi",
+  "metrics": {
+    "training_time": 0.414927206998982,
+    "train_nrmse_current": 0.3173184918351398,
+    "train_nrmse_velocity": 533.6587379952969,
+    "test_nrmse_current": 0.317076952641314,
+    "test_nrmse_velocity": 593.6622088993034
+  },
+  "parameters": {
+    "Bl": 0.08900028597893356,
+    "Re": 9.70132659957374,
+    "Rm": 5.066178979082776,
+    "K": 13620.622728564322,
+    "L": 0.008069241871979738,
+    "M": 0.0011875867457446865,
+    "L2": 0.006873659804785341,
+    "R2": 0.000604140369442011,
+    "K2": 24257.601218816162,
+    "K2divR2": 1112.535605205279
+  },
+  "per_trajectory": {
+    "train": [
+      {
+        "trajectory": 0,
+        "nrmse_current": 0.3028092336795063,
+        "nrmse_velocity": 672.3039342890347
+      },
+      {
+        "trajectory": 1,
+        "nrmse_current": 0.3436803321647175,
+        "nrmse_velocity": 320.2645404941403
+      },
+      {
+        "trajectory": 2,
+        "nrmse_current": 0.2961197513762295,
+        "nrmse_velocity": 684.541499977566
+      },
+      {
+        "trajectory": 3,
+        "nrmse_current": 0.3266646501201061,
+        "nrmse_velocity": 457.5249772204464
+      }
+    ],
+    "test": [
+      {
+        "trajectory": 0,
+        "nrmse_current": 0.3086059689949287,
+        "nrmse_velocity": 715.0312400202687
+      },
+      {
+        "trajectory": 1,
+        "nrmse_current": 0.3408612343909939,
+        "nrmse_velocity": 288.8614478218411
+      },
+      {
+        "trajectory": 2,
+        "nrmse_current": 0.3034788369006115,
+        "nrmse_velocity": 732.6658610368597
+      },
+      {
+        "trajectory": 3,
+        "nrmse_current": 0.3285786739431735,
+        "nrmse_velocity": 463.0737023581796
+      },
+      {
+        "trajectory": 4,
+        "nrmse_current": 0.303624878323952,
+        "nrmse_velocity": 728.2369338953364
+      },
+      {
+        "trajectory": 5,
+        "nrmse_current": 0.3173121232942248,
+        "nrmse_velocity": 634.1040682633354
+      }
+    ]
+  },
+  "config": {
+    "train_count": 4,
+    "max_samples": 0,
+    "solver": "dopri5",
+    "adaptive_step": false,
+    "skip_ml": true
+  }
+}

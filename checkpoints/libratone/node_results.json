@@ -1,0 +1,21 @@
+{
+  "system": "real_libratone",
+  "method": "node",
+  "window_size": 4000,
+  "window_nrmse": 0.08219592281618116,
+  "ode_nrmse": 0.08016062209523421,
+  "training_time_s": 6696.077515983008,
+  "best_step": 1900,
+  "config": {
+    "epochs": 2000,
+    "window_size": 4000,
+    "width": 32,
+    "depth": 2,
+    "lr": 0.06,
+    "solver": "dopri5",
+    "seed": 42
+  },
+  "metrics": {
+    "train_nrmse_full": 0.08016062209523421
+  }
+}

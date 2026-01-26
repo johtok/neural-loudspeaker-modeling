@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "model_type": "full",
+  "model_label": "full_nbl4_nk4",
+  "dataset": "purifi",
+  "metrics": {
+    "training_time": 40.46285464600078,
+    "train_nrmse_current": 0.33697870770278837,
+    "train_nrmse_velocity": 1.0488682499950697,
+    "test_nrmse_current": 0.3128502175205243,
+    "test_nrmse_velocity": 1.0680331540574923
+  },
+  "parameters": {
+    "linear": {
+      "Bl": -0.0002692622527630936,
+      "Re": 51.348225068214035,
+      "Rm": 8.53542568803655,
+      "K": 34746.18488102735,
+      "L": 0.014460341292571066,
+      "M": 0.001683655240261453,
+      "L20": -5636840.232810782,
+      "R20": -42.699235349095936,
+      "K2": 24038.190831027456,
+      "K2divR2": 62.31036843740685
+    },
+    "nonlinear": {
+      "Bln": [
+        9.550872901410266e+22,
+        -1.4916356929554952e+16,
+        2605838079.870658,
+        -246.92854931301474
+      ],
+      "Kn": [
+        -2.586912358950876e+27,
+        2.0392899077807924e+21,
+        3.689332361325037e+16,
+        1911856178.8428528
+      ],
+      "Ln": [
+        5.039653647090953e+17,
+        955711137.6164854,
+        -2190.5222461861094,
+        -1.3727508142351045e-05
+      ],
+      "Li": [
+        -0.03124495184847086,
+        0.002227805270815512
+      ]
+    }
+  },
+  "per_trajectory": {
+    "train": [
+      {
+        "trajectory": 0,
+        "nrmse_current": 0.3090000604132377,
+        "nrmse_velocity": 1.0716336304809508
+      },
+      {
+        "trajectory": 1,
+        "nrmse_current": 0.39309716025739205,
+        "nrmse_velocity": 1.0209671476496018
+      },
+      {
+        "trajectory": 2,
+        "nrmse_current": 0.28327171237568227,
+        "nrmse_velocity": 1.063510309782972
+      },
+      {
+        "trajectory": 3,
+        "nrmse_current": 0.36254589776484136,
+        "nrmse_velocity": 1.0393619120667545
+      }
+    ],
+    "test": [
+      {
+        "trajectory": 0,
+        "nrmse_current": 0.29965478685825486,
+        "nrmse_velocity": 1.0948101256747866
+      },
+      {
+        "trajectory": 1,
+        "nrmse_current": 0.37324313060865655,
+        "nrmse_velocity": 1.0187730761235376
+      },
+      {
+        "trajectory": 2,
+        "nrmse_current": 0.27526630002961716,
+        "nrmse_velocity": 1.088663628220796
+      },
+      {
+        "trajectory": 3,
+        "nrmse_current": 0.3495763336295877,
+        "nrmse_velocity": 1.0451799595298596
+      },
+      {
+        "trajectory": 4,
+        "nrmse_current": 0.2547873058577501,
+        "nrmse_velocity": 1.0805679019245007
+      },
+      {
+        "trajectory": 5,
+        "nrmse_current": 0.3245734481392793,
+        "nrmse_velocity": 1.0802042328714732
+      }
+    ]
+  },
+  "config": {
+    "train_count": 4,
+    "max_samples": 0,
+    "solver": "dopri5",
+    "adaptive_step": false,
+    "skip_ml": false
+  }
+}

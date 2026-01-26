@@ -1,0 +1,74 @@
+[project]
+name = "neural-loudspeaker-modeling"
+version = "0.1.0"
+description = "Neural ODE and recurrent models for loudspeaker dynamics"
+authors = [{name = "Johannes Nørskov Toke", email = "johannestoke@gmail.com"}]
+requires-python = ">= 3.11"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = []
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.dependencies]
+numpy = ">=2.0,<3"
+matplotlib = ">=3.9,<4"
+h5py = ">=3.11,<4"
+python = "3.12.*"
+unzip = ">=6.0,<7"
+
+[tool.pixi.pypi-dependencies]
+neural-loudspeaker-modeling = { path = ".", editable = true }
+jax = "==0.4.38"
+jaxlib = "==0.4.38"
+diffrax = "==0.6.2"
+equinox = ">=0.13,<0.14"
+optax = ">=0.2,<0.3"
+scipy = ">=1.14,<2"
+asdf = ">=3.0,<4"
+
+[tool.pixi.tasks]
+# Evaluation
+eval-libratone = { cmd = "python examples/eval.py libratone" }
+eval-purifi = { cmd = "python examples/eval.py purifi" }
+
+# Training - Neural ODE
+train-node-libratone = { cmd = "python examples/train.py libratone --model node" }
+train-node-purifi = { cmd = "python examples/train.py purifi --model node" }
+
+# Training - LSTM
+train-lstm-libratone = { cmd = "python examples/train.py libratone --model lstm --epochs 3000 --lr 0.001" }
+train-lstm-purifi = { cmd = "python examples/train.py purifi --model lstm --epochs 3000 --lr 0.001" }
+
+# Training - CfC
+train-cfc-libratone = { cmd = "python examples/train.py libratone --model cfc" }
+train-cfc-purifi = { cmd = "python examples/train.py purifi --model cfc" }
+
+# Train all
+train-all-libratone = { cmd = "python examples/train.py libratone --model node && python examples/train.py libratone --model lstm --lr 0.001 && python examples/train.py libratone --model cfc" }
+train-all-purifi = { cmd = "python examples/train.py purifi --model node && python examples/train.py purifi --model lstm --lr 0.001 && python examples/train.py purifi --model cfc" }
+
+# Data generation (Julia) - requires Julia environment
+generate-simulated = { cmd = "julia --project=. scripts/data/generate_dataset.jl" }
+generate-msd = { cmd = "julia --project=. scripts/data/generate_dataset.jl --systems msd" }
+generate-duffing = { cmd = "julia --project=. scripts/data/generate_dataset.jl --systems duffing" }
+generate-linear-ls = { cmd = "julia --project=. scripts/data/generate_dataset.jl --systems linear" }
+generate-nonlinear-ls = { cmd = "julia --project=. scripts/data/generate_dataset.jl --systems nonlinear" }
+
+# Data download - download measurement data from GitHub
+download-data = { cmd = "python scripts/data/download_measurements.py" }
+
+# Data conversion (Python) - convert ASDF measurements to HDF5
+convert-asdf = { cmd = "python scripts/data/convert_measurements.py asdf" }
+
+[tool.pixi.environments]
+default = { features = [], solve-group = "default" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["models", "examples"]

@@ -1,0 +1,22 @@
+{
+  "system": "real_libratone",
+  "method": "simple_graybox",
+  "window_nrmse": 1.0352313349279996,
+  "ode_nrmse": 1.0528038815470344,
+  "training_time_s": 2821.991205733997,
+  "best_step": 2000,
+  "config": {
+    "width": 32,
+    "depth": 2,
+    "lr": 0.06,
+    "n_win": 3000
+  },
+  "physics": {
+    "Re": 3.2,
+    "Le0": 0.00017,
+    "Mm": 0.00326,
+    "Rm": 0.48,
+    "Bl0": 2.3,
+    "Km0": 1146.0
+  }
+}
